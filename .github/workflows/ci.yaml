@@ -1,0 +1,35 @@
+name: CI checks
+
+on: 
+  pull_request:
+    branches: 
+     - main
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Unit Tests (placeholder)
+        run: |
+          echo "TODO: Implement unit tests here"
+          # npm run test
+
+      - name: API Tests (placeholder)
+        run: |
+          echo "TODO: Add API integration tests here"
+          # curl http://localhost:8000/health
+          # npm run test:api
+
+      - name: Linting (placeholder)
+        run: |
+          echo "TODO: Add linting commands here"
+          # npm run lint
+
+      - name: Security Scan (placeholder)
+        run: |
+          echo "TODO: Add security scanning step here"
+          # npm audit --audit-level=high
