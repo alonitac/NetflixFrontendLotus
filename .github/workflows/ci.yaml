@@ -13,9 +13,11 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
+
       - name: Unit Tests (placeholder)
         run: |
           echo "TODO: Implement unit tests here"
+          exit 1
           # npm run test
 
       - name: API Tests (placeholder)
