@@ -1,0 +1,35 @@
+name: Deployment
+
+on: 
+  push:
+    branches: 
+     - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Build docker image
+        run: |
+          docker build -t nextflix-frontend .
+
+          docker login -u ... -p ...   # store username and pass in gh secrets
+          docker push usename/nextflix-frontend
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: build
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Unit Tests (placeholder)
+        run: |
+          # connect to machine
+          # pull the new image
+          # docker compose up 
